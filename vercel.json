@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/sbx/ntrlsnudicbdwdcguynz/:path*",
+      "destination": "https://ntrlsnudicbdwdcguynz.supabase.co/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/((?!admin$).*)",
