@@ -18,7 +18,29 @@
   }
   function Guard(el) {
     var g = this; g.t0 = Date.now(); g.token = ""; g.id = null; g.on = !!(SITEKEY && el);
+    g.el = el; g.started = false;
     if (!g.on) return;
+    // Turnstile is about 1.5 MB, so it is fetched only when the visitor starts
+    // on this form (focus, tap or typing), not with the page. A submit before
+    // that starts it too (see wait), and so does scrolling to near the form.
+    var form = el.closest ? el.closest("form") : null;
+    if (!form) { g.start(); return; }
+    var kick = function () { g.start(); };
+    ["focusin", "pointerdown", "input", "touchstart"].forEach(function (ev) {
+      form.addEventListener(ev, kick, { once: true, passive: true });
+    });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); g.start(); }
+      }, { rootMargin: "800px 0px" });
+      io.observe(form);
+    }
+  }
+  Guard.prototype.start = function () {
+    var g = this;
+    if (g.started || !g.on) return;
+    g.started = true;
+    var el = g.el;
     load().then(function () {
       if (!window.turnstile) { g.on = false; return; }
       try {
@@ -30,10 +52,11 @@
         });
       } catch (e) { g.on = false; }
     });
-  }
+  };
   Guard.prototype.ms = function () { return Date.now() - this.t0; };
   Guard.prototype.wait = function () {
     var g = this, end = Date.now() + 8000;
+    g.start();
     return new Promise(function (res) {
       (function poll() { if (g.token || !g.on || Date.now() >= end) return res(g.token); setTimeout(poll, 200); })();
     });
