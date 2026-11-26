@@ -3,10 +3,12 @@
 <head>
 <!-- Google tag (gtag.js) -->
 <script>
-  /* Google tag loads just after the page has loaded, so it never delays the page.
+  /* Google tag loads at the visitor's first scroll or tap, or 4 seconds after the page has loaded, so it never delays the page.
      Calls to gtag() before then are queued in dataLayer and sent when it arrives. */
   (function(){function go(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7XDYZ4FNXN';document.head.appendChild(s);}
-  function later(){setTimeout(function(){window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):go();},1000);}
+  var done=false;function run(){if(done)return;done=true;window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):go();}
+  ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,run,{once:true,passive:true});});
+  function later(){setTimeout(run,4000);}
   if(document.readyState==='complete')later();else window.addEventListener('load',later,{once:true});})();
 </script>
 <script>
