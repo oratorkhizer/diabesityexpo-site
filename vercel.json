@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node scripts/premium.mjs",
+  "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
