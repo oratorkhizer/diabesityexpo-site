@@ -29,3 +29,7 @@ html body .btn{letter-spacing:-.005em}
 html body .btn:hover{transform:none}
 html body .offer{border-color:#e6ecf3}
 html body .offer:hover{transform:none;box-shadow:0 1px 2px rgba(15,46,27,.05),0 22px 44px -26px rgba(15,46,27,.3)}
+
+/* gallery captions in sentence case, calmer headline */
+html body .gal figcaption{text-transform:none;letter-spacing:.01em}
+html body h1{font-weight:600}
