@@ -8,7 +8,7 @@ const SKIP = new Set(["api", "scripts", "node_modules", "public", ".git", ".gith
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 for (const n of readdirSync(".")) { if (!SKIP.has(n) && !n.startsWith(".")) cpSync(n, join(OUT, n), { recursive: true }); }
-const TAG = '<link rel="stylesheet" href="/assets/premium.css?v=1">';
+const TAG = '<link rel="stylesheet" href="/assets/premium.css?v=2">';
 let n = 0;
 for (const f of readdirSync(OUT)) {
   if (!f.endsWith(".html")) continue;
