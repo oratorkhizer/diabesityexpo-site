@@ -5,7 +5,7 @@
 <script>
   /* Google tag loads at the visitor's first scroll or tap, or 4 seconds after the page has loaded, so it never delays the page.
      Calls to gtag() before then are queued in dataLayer and sent when it arrives. */
-  (function(){function go(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7XDYZ4FNXN';document.head.appendChild(s);}
+  (function(){/* 21 Dec 2026: only after a yes to the cookie question */function go(){if(window.siteConsent)siteConsent(fetchTag)}function fetchTag(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7XDYZ4FNXN';document.head.appendChild(s);}
   var done=false;function run(){if(done)return;done=true;window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):go();}
   ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,run,{once:true,passive:true});});
   function later(){setTimeout(run,4000);}
@@ -127,6 +127,8 @@ html.js .reveal.in{opacity:1;transform:none}
 }
 </style>
 <style>/* identity pass 2 */.kicker{display:inline-block;background:var(--gold);color:#0F2E1B;font-family:'Unbounded',system-ui,sans-serif;font-size:.7rem;letter-spacing:.04em;padding:5px 10px;border-radius:3px}.tagline{letter-spacing:.02em;text-transform:none;font-size:.9rem}</style>
+<style id="site-standards">/* readable text, skip link: NIC GIGW 3.0, 21 Dec 2026 */.std-skip{position:absolute;left:-9999px;top:0;z-index:100000;background:#fff;color:#12202f;padding:12px 18px;font-weight:600}.std-skip:focus{left:8px;top:8px}.std-choice{background:none;border:0;padding:4px 0;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}@media print{.std-skip{display:none}}.btn-gold,.cta{color:#123f25!important}footer,footer a,footer .fine,footer .fine span,footer .credit,footer p,.credit{color:#e6efe8!important}header>a[href="/"]{color:#ffd873}.note,.note b,.consent,.consent a,.offer>p,.arrive:not(.dark *),.leave>p:not(.dark *){color:#3f5a49}header.top a:not([aria-current]){color:#fff!important}header.top a[aria-current]{color:#123f25!important}.csr-strip p,#corporate p{color:#f1f7f3!important}.yr{color:#123f25!important}.fine-note,#enquiry>p{color:#3f5a49!important}.spk small{color:#7a5600!important}.dark .tagline,.dark .arrive b,.dark .leave b{color:#fff0bf!important}.dark .arrive,.dark .leave p,.dark .leave p a{color:#fff!important}.tagline:not(.dark *){color:#7a5600!important}</style>
+<script src="/consent.js" defer></script>
 </head>
 <body>
 
